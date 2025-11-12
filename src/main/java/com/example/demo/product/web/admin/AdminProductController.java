@@ -1,0 +1,63 @@
+package com.example.demo.product.web.admin;
+
+import com.example.demo.product.dto.CreateProductRequest;
+import com.example.demo.product.dto.ProductVariantView;
+import com.example.demo.product.dto.ProductView;
+import com.example.demo.product.dto.UpdateProductRequest;
+import com.example.demo.product.service.ProductService;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/admin/products")
+public class AdminProductController {
+
+    private final ProductService productService;
+
+    public AdminProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    @GetMapping
+    public List<ProductView> listProducts() {
+        return productService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ProductView getProduct(@PathVariable Long id) {
+        return productService.findById(id);
+    }
+
+    @GetMapping("/{id}/variants")
+    public List<ProductVariantView> getVariants(@PathVariable Long id) {
+        return productService.findVariantsByProduct(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductView create(@Valid @RequestBody CreateProductRequest request) {
+        return productService.createProduct(request);
+    }
+
+    @PutMapping("/{id}")
+    public ProductView update(@PathVariable Long id, @Valid @RequestBody UpdateProductRequest request) {
+        return productService.updateProduct(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        productService.deleteProduct(id);
+    }
+}
+

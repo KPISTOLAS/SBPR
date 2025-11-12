@@ -1,0 +1,71 @@
+type Query {
+  products(status: String): [Product!]!
+  product(id: ID!): Product
+  productVariants(productId: ID!): [ProductVariant!]!
+  categories: [Category!]!
+  brands: [Brand!]!
+  orders: [Order!]!
+  order(id: ID!): Order
+  customers: [Customer!]!
+}
+
+type Product {
+  id: ID!
+  title: String
+  brand: String
+  category: String
+  description: String
+  originalPrice: Float
+  salePrice: Float
+  thumbnail: String
+  status: String
+}
+
+type ProductVariant {
+  id: ID!
+  sku: String
+  price: Float
+  stock: Int
+}
+
+type Category {
+  id: ID!
+  name: String
+  description: String
+  status: String
+}
+
+type Brand {
+  id: ID!
+  name: String
+}
+
+type Order {
+  id: ID!
+  customerId: ID
+  customerName: String
+  orderDate: String
+  status: String
+  totalPrice: Float
+  items: [OrderItem!]!
+}
+
+type OrderItem {
+  id: ID!
+  productVariantId: ID
+  sku: String
+  productTitle: String
+  quantity: Int
+  price: Float
+}
+
+type Customer {
+  id: ID!
+  username: String
+  email: String
+  fullName: String
+  gender: String
+  phone: String
+  address: String
+}
+
